@@ -1,48 +1,25 @@
-# 🌐 EXTENDED-REALITY-XR
+# Extended Reality XR
 
-**EXTENDED-REALITY-XR** is an educational XR (Extended Reality) application designed to deliver immersive learning experiences directly through a mobile device—**without the need for expensive VR gadgets**.
+> Unity scripts that place a 3D dragon on a real-world image and let you walk it with a joystick.
 
-Developed during a hackathon event, this project aims to **redefine personal branding and education** by enabling users to visualize and interact with 3D content through their mobile phone, bridging the gap between real and virtual worlds using **Augmented Reality (AR)**.
+Made during a hackathon to show that XR learning and personal branding can work on an ordinary phone, without a headset. When the camera recognises a reference image, the dragon appears on it.
 
----
+## Files
 
-## 🎯 Project Goal
+- `PrefabCreator.cs` - spawns the dragon when AR Foundation detects a tracked image
+- `DragonController.cs` - moves and turns the dragon with an on-screen joystick
 
-To democratize Extended Reality by allowing users—especially students and educators—to experience XR content using nothing more than their smartphones, helping in **learning, self-expression, and personal branding** without any special hardware.
+## How to use
 
----
+This repository contains the scripts only.
+1. Create a Unity project with **AR Foundation** and the **ARCore** plugin (or **ARKit** for iOS).
+2. Import a joystick package that provides `FixedJoystick`, such as **Joystick Pack**.
+3. Add `PrefabCreator` to the object that has the `ARTrackedImageManager`, then assign a dragon prefab and an offset.
+4. Add `DragonController` and a `Rigidbody` to the dragon prefab.
+5. Create a reference image library, assign it to the tracked image manager, and build to a supported phone.
 
-## ✨ Key Features
+The scripts use the `trackedImagesChanged` event, which newer AR Foundation versions replace with `trackablesChanged`.
 
-- 📱 Mobile-based XR experience (no VR headset needed)
-- 🧠 Educational use case — visualize abstract concepts
-- 🧑‍🎓 Personal branding XR model (interactive 3D profile)
-- 🖼️ Image tracking & marker-based AR
-- 🌍 Real-world placement of 3D models using AR Foundation
+## Author
 
----
-
-## 🔧 Tech Stack
-
-- **Unity 3D Engine**
-- **AR Foundation** – Cross-platform AR framework
-- **ARCore (for Android)** / **ARKit (for iOS)**
-- **C#** – Logic and scripting
-- **Blender** – Custom 3D model creation
-- **Android/iOS Build Support**
-
----
-
-## 🏁 Getting Started
-
-### 🚨 Prerequisites
-
-- Unity (version 2021.3 LTS or higher recommended)
-- Android Studio (for Android builds)
-- ARCore supported mobile device
-- Git and GitHub
-
-### 📥 Clone the Repository
-
-```bash
-git clone https://github.com/DURKESH-KUMAR/EXTENDED-REALITY-XR.git
+**Durkesh Kumar S** - [GitHub](https://github.com/DURKESH-KUMAR) | [LinkedIn](https://www.linkedin.com/in/durkeshkumar)
